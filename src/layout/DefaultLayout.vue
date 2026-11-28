@@ -168,7 +168,7 @@ onBeforeUnmount(() => {
                 </input>
               </label>
             </div>
-            <AccountMenu v-if="showAccounts"/>
+            <AccountMenu v-if="showAccounts" @open-library="switchView('library')"/>
           </div>
         </div>
         <template v-if="authStore.status !== 'restoring'">

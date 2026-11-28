@@ -4,6 +4,7 @@ import { useAuthStore } from '@stores/useAuthStore'
 import { googleClientId } from '@services/apiConfig'
 import { renderGoogleButton } from '@services/googleIdentity'
 import { describeAuthError } from '@services/authErrors'
+import guitarLogo from '@images/guitar.png'
 
 type Mode = 'login' | 'signup'
 
@@ -21,6 +22,7 @@ const password = ref('')
 const formError = ref('')
 const fieldErrors = ref<Record<string, string>>({})
 const isSubmitting = ref(false)
+const showPassword = ref(false)
 const googleUnavailable = ref(false)
 // The backend has no password reset yet, so the link only explains that
 const showResetNote = ref(false)
@@ -111,8 +113,9 @@ onMounted(async () => {
 
         <div class="auth-brand">
           <div class="auth-plate">
+            <img :src="guitarLogo" alt="" class="auth-guitar">
             <span class="auth-logo">Fret<span class="auth-logo-accent">Wizard</span></span>
-            <span class="auth-tagline">Your interactive fretboard</span>
+            <span class="auth-tagline">Your Interactive Fretboard</span>
           </div>
         </div>
 
@@ -132,12 +135,27 @@ onMounted(async () => {
             </label>
             <label class="auth-field">
               <span>Password</span>
-              <input
-                v-model="password"
-                class="auth-input"
-                type="password"
-                :autocomplete="isSignup ? 'new-password' : 'current-password'"
-              >
+              <span class="auth-password">
+                <input
+                  v-model="password"
+                  class="auth-input"
+                  :type="showPassword ? 'text' : 'password'"
+                  :autocomplete="isSignup ? 'new-password' : 'current-password'"
+                >
+                <button
+                  type="button"
+                  class="auth-eye"
+                  :aria-label="showPassword ? 'Hide password' : 'Show password'"
+                  :aria-pressed="showPassword"
+                  @click="showPassword = !showPassword"
+                >
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                    <path v-if="showPassword" d="M3 3l18 18" />
+                  </svg>
+                </button>
+              </span>
               <small v-if="fieldErrors.password" class="auth-field-error">{{ fieldErrors.password }}</small>
             </label>
 
@@ -212,7 +230,6 @@ onMounted(async () => {
   border-right: 1px solid var(--card-border-color);
 }
 
-// A yellow frame filling the panel, with the wordmark and tagline centered inside
 .auth-plate {
   display: flex;
   flex: 1;
@@ -222,8 +239,14 @@ onMounted(async () => {
   justify-content: center;
   gap: 0.25rem;
   padding: 2rem 1.5rem;
-  border: 2px solid $yellow;
-  border-radius: 12px;
+}
+
+// The guitar's body sits in the image's lower-left, so it is nudged right to look centered
+.auth-guitar {
+  width: 104px;
+  height: 104px;
+  margin-bottom: 0.75rem;
+  transform: translateX(8%);
 }
 
 // Same wordmark as the top bar logo, larger
@@ -296,6 +319,38 @@ onMounted(async () => {
 
   &:focus {
     border-color: $yellow;
+  }
+}
+
+.auth-password {
+  position: relative;
+  display: flex;
+
+  .auth-input {
+    flex: 1;
+    min-width: 0;
+    padding-right: 2.5em;
+  }
+}
+
+.auth-eye {
+  position: absolute;
+  top: 50%;
+  right: 0.4rem;
+  display: flex;
+  padding: 0.25rem;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted-text-color);
+  transform: translateY(-50%);
+
+  &:hover {
+    color: var(--accent-text-color);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $yellow;
   }
 }
 
@@ -425,7 +480,12 @@ onMounted(async () => {
   .auth-plate {
     gap: 0.1rem;
     padding: 1.25rem 1rem;
-    border-radius: 10px;
+  }
+
+  .auth-guitar {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 0.4rem;
   }
 
   .auth-logo {

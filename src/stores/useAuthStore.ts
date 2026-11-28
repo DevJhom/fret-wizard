@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { accountsEnabled } from '@services/apiConfig'
-import { fetchMe, googleRequest, importRequest, loginRequest, logoutRequest, signupRequest } from '@services/authApi'
+import { fetchMe, googleRequest, importRequest, loginRequest, logoutRequest, signupRequest, updateMeRequest } from '@services/authApi'
 import type { LoginInput, SignupInput } from '@services/authApi'
 import { clearGuestData, collectGuestData } from '@services/guestData'
 import { clearTokens, getRefreshToken, onSessionExpired, refreshSession, refreshTokenStorageKey, setTokens } from '@services/session'
@@ -82,6 +82,9 @@ export const useAuthStore = defineStore('auth', {
         console.log('importGuestData: ', error)
         this.importFailed = true
       }
+    },
+    async updateUsername(username: string) {
+      this.user = await updateMeRequest(username)
     },
     async logout() {
       // Send the last debounced edits while the tokens are still valid.

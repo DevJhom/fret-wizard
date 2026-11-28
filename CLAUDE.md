@@ -30,6 +30,7 @@ The app works without a backend: guests save everything to `localStorage`. Accou
 ### Component Hierarchy
 ```
 DefaultLayout.vue (theme toggle, orientation detection, Scale | Chord | Chord Progression | Library nav)
+├── AccountMenu.vue (guests: Login button; signed in: initial avatar opening a dropdown with name, email, Change display name (`PATCH /me`), My Library, Log out)
 ├── FretboardPage.vue (Scale and Chord pages via `setup` prop; no sidebar; state is the fretboard stack itself)
 │   ├── CardHeader.vue ("Library / <card name>" with in-place rename and Close, shown in StackBar's top row beside its buttons while a card is open; nothing on a draft), DetachedBanner.vue (above the stack when the URL's card isn't in the Library)
 │   ├── StackBar.vue (stack chips: select, add, remove, reorder; the Default View / Stack View button; Save)
